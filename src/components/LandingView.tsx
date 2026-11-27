@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   DollarSign
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface LandingViewProps {
   onStartExploring: () => void;
@@ -56,9 +57,12 @@ export const LandingView: React.FC<LandingViewProps> = ({
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-stone-900 via-stone-900 to-stone-950 text-white p-8 sm:p-14 max-w-6xl mx-auto shadow-2xl border border-pink-900/40">
         <div className="relative z-10 max-w-3xl space-y-6">
           
-          <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/15 border border-pink-500/30 px-4 py-1.5 text-xs font-bold text-pink-400 backdrop-blur-md">
-            <Flame className="h-3.5 w-3.5 text-pink-500 animate-pulse" />
-            <span>FanScale • Plataforma Premium de Conteúdo Exclusivo 18+</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <BrandLogo size="md" darkSurface={true} />
+            <div className="inline-flex items-center gap-2 rounded-full bg-pink-500/15 border border-pink-500/30 px-4 py-1.5 text-xs font-bold text-pink-400 backdrop-blur-md">
+              <Flame className="h-3.5 w-3.5 text-pink-500 animate-pulse" />
+              <span>Plataforma Premium de Conteúdo Exclusivo 18+</span>
+            </div>
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">

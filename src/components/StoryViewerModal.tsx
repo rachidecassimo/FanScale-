@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, Heart, Send, CheckCircle, Flame } from 'lucide-react';
 import { Story } from '../types';
+import { BrandLogo } from './BrandLogo';
 import confetti from 'canvas-confetti';
 
 interface StoryViewerModalProps {
@@ -149,9 +150,7 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-pink-600/80 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
-              FanScale
-            </span>
+            <BrandLogo size="xs" darkSurface={true} />
           </div>
         </div>
 

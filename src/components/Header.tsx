@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { 
-  Flame, 
   Search, 
   PlusCircle, 
   MessageCircle, 
@@ -18,6 +17,7 @@ import {
   LogIn
 } from 'lucide-react';
 import { UserRole, AuthUser } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
   currentTab: string;
@@ -76,24 +76,13 @@ export const Header: React.FC<HeaderProps> = ({
               onToggleLandingPage(false);
               onTabChange('feed');
             }}
-            className="group flex items-center gap-2 text-left focus:outline-none"
+            className="group flex items-center text-left focus:outline-none"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-pink-600 via-rose-500 to-pink-400 text-white shadow-md shadow-pink-500/25 transition-transform group-hover:scale-105">
-              <Flame className="h-6 w-6 fill-white stroke-none" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-display text-xl font-bold tracking-tight text-stone-900 group-hover:text-pink-600 transition-colors">
-                  Fan<span className="text-pink-600">Scale</span>
-                </span>
-                <span className="rounded-full bg-pink-100 px-1.5 py-0.5 text-[10px] font-bold text-pink-700">
-                  MZ 🇲🇿
-                </span>
-              </div>
-              <p className="hidden text-[10px] font-medium text-stone-400 sm:block">
-                Criadores & Conteúdo
-              </p>
-            </div>
+            <BrandLogo
+              size="md"
+              showRegionBadge={true}
+              subtitle="Criadores & Conteúdo"
+            />
           </button>
 
           {/* Role Switcher Pill */}

@@ -1,5 +1,6 @@
 import React from 'react';
-import { ShieldAlert, CheckCircle2, Lock, Flame } from 'lucide-react';
+import { ShieldAlert, CheckCircle2, Lock } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface AgeGateModalProps {
   isOpen: boolean;
@@ -20,19 +21,21 @@ export const AgeGateModal: React.FC<AgeGateModalProps> = ({
         className="w-full max-w-md rounded-3xl bg-stone-900 border border-pink-500/30 p-6 sm:p-8 text-white shadow-2xl text-center space-y-6"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* 18+ Badge Icon */}
-        <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-tr from-pink-600 to-rose-500 text-white shadow-lg shadow-pink-500/40">
-          <span className="font-display text-2xl font-black tracking-tight">18+</span>
-          <div className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-stone-900 border-2 border-pink-500 text-pink-400">
-            <Lock className="h-3.5 w-3.5" />
+        {/* Official Brand Logo & 18+ Badge */}
+        <div className="flex flex-col items-center gap-3">
+          <BrandLogo size="lg" darkSurface={true} />
+          <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-pink-600 to-rose-500 text-white shadow-lg shadow-pink-500/40">
+            <span className="font-display text-xl font-black tracking-tight">18+</span>
+            <div className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-stone-900 border-2 border-pink-500 text-pink-400">
+              <Lock className="h-3 w-3" />
+            </div>
           </div>
         </div>
 
         {/* Title & Brand */}
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 px-3 py-1 text-xs font-bold text-pink-400">
-            <Flame className="h-3.5 w-3.5 text-pink-500" />
-            <span>FanScale Africa • Conteúdo Adulto Exclusivo</span>
+            <span>Conteúdo Adulto Exclusivo · Moçambique 🇲🇿</span>
           </div>
           <h2 className="font-display text-2xl font-black text-white tracking-tight">
             Confirmação de Maioridade

@@ -14,6 +14,7 @@ import {
   LogOut
 } from 'lucide-react';
 import { AdminReport, KycRequest } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface AdminDashboardProps {
   reports: AdminReport[];
@@ -51,12 +52,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl bg-stone-900 p-6 sm:p-8 text-white shadow-xl">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-pink-500" />
-            <span className="text-xs font-bold uppercase tracking-wider text-pink-400">
-              FanScale Moçambique
-            </span>
+        <div className="space-y-2">
+          <div className="flex items-center gap-3">
+            <BrandLogo size="sm" darkSurface={true} />
+            <div className="flex items-center gap-1.5 rounded-full bg-pink-500/15 border border-pink-500/30 px-2.5 py-1">
+              <ShieldCheck className="h-4 w-4 text-pink-400" />
+              <span className="text-[11px] font-bold uppercase tracking-wider text-pink-300">
+                Moçambique 🇲🇿
+              </span>
+            </div>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
             Painel de Administração & Moderação

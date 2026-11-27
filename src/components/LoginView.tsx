@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { 
-  Flame, 
   Phone, 
   Mail, 
   Lock, 
@@ -21,6 +20,7 @@ import {
   Check
 } from 'lucide-react';
 import { AuthUser, UserRole } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface LoginViewProps {
   onLoginSuccess: (user: AuthUser) => void;
@@ -261,21 +261,13 @@ export const LoginView: React.FC<LoginViewProps> = ({
           
           <div className="relative z-10">
             {/* Logo */}
-            <div className="flex items-center gap-2.5 mb-8">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-pink-600 via-rose-500 to-pink-400 text-white shadow-lg shadow-pink-500/30">
-                <Flame className="h-6 w-6 fill-white stroke-none" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-2xl font-bold tracking-tight text-white">
-                    Fan<span className="text-pink-500">Scale</span>
-                  </span>
-                  <span className="rounded-full bg-pink-500/20 px-2 py-0.5 text-[10px] font-bold text-pink-400 border border-pink-500/30">
-                    MZ 🇲🇿
-                  </span>
-                </div>
-                <p className="text-xs text-stone-400">Moçambique em Primeiro Lugar</p>
-              </div>
+            <div className="mb-8">
+              <BrandLogo
+                size="lg"
+                darkSurface={true}
+                showRegionBadge={true}
+                subtitle="Moçambique em Primeiro Lugar"
+              />
             </div>
 
             {/* Headline */}
@@ -349,14 +341,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
           <div>
             {/* Header Mobile Brand (only when not desktop) */}
             <div className="flex items-center justify-between lg:hidden mb-6">
-              <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-pink-600 via-rose-500 to-pink-400 text-white shadow-md shadow-pink-500/20">
-                  <Flame className="h-5 w-5 fill-white stroke-none" />
-                </div>
-                <span className="font-display text-xl font-bold tracking-tight text-stone-900">
-                  Fan<span className="text-pink-600">Scale</span> MZ
-                </span>
-              </div>
+              <BrandLogo size="sm" />
               <span className="rounded-full bg-pink-50 px-2.5 py-1 text-[11px] font-bold text-pink-700 border border-pink-200">
                 Moçambique 🇲🇿
               </span>
