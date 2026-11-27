@@ -2,19 +2,21 @@ import React from 'react';
 import brandLogoWhite from '../assets/images/fanscale_logo_white_1795790986815.jpg';
 
 interface BrandLogoProps {
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'responsive';
   variant?: 'banner' | 'square';
   showRegionBadge?: boolean;
   subtitle?: string;
+  hideMetaOnMobile?: boolean;
   darkSurface?: boolean;
   className?: string;
 }
 
 const BANNER_SIZE_CLASSES: Record<NonNullable<BrandLogoProps['size']>, string> = {
   xs: 'h-7 w-24 rounded-lg',
-  sm: 'h-9 w-32 rounded-xl',
+  sm: 'h-8 w-28 sm:h-9 sm:w-32 rounded-xl',
   md: 'h-10 w-36 rounded-xl',
   lg: 'h-14 w-48 rounded-2xl',
+  responsive: 'h-8 w-28 sm:h-10 sm:w-36 rounded-xl',
 };
 
 const SQUARE_SIZE_CLASSES: Record<NonNullable<BrandLogoProps['size']>, string> = {
@@ -22,6 +24,7 @@ const SQUARE_SIZE_CLASSES: Record<NonNullable<BrandLogoProps['size']>, string> =
   sm: 'h-10 w-10 rounded-xl',
   md: 'h-12 w-12 rounded-2xl',
   lg: 'h-16 w-16 rounded-2xl',
+  responsive: 'h-9 w-9 sm:h-11 sm:w-11 rounded-xl',
 };
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
@@ -29,6 +32,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'banner',
   showRegionBadge = false,
   subtitle,
+  hideMetaOnMobile = false,
   darkSurface = false,
   className = '',
 }) => {
@@ -36,7 +40,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     variant === 'square' ? SQUARE_SIZE_CLASSES[size] : BANNER_SIZE_CLASSES[size];
 
   return (
-    <div className={`inline-flex items-center gap-2.5 ${className}`}>
+    <div className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}>
       <div
         className={`relative shrink-0 overflow-hidden transition-all ${
           darkSurface
@@ -51,7 +55,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           className={
             variant === 'square'
               ? 'h-full w-full object-contain object-center'
-              : `h-full w-full object-cover object-[center_48%] scale-[1.08] transition-transform duration-300 group-hover:scale-[1.12] ${
+              : `h-full w-full object-cover object-[center_48%] scale-[1.04] transition-transform duration-300 group-hover:scale-[1.08] ${
                   darkSurface ? '' : 'mix-blend-multiply'
                 }`
           }
@@ -60,7 +64,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       </div>
 
       {(showRegionBadge || subtitle) && (
-        <div className="flex flex-col items-start leading-tight">
+        <div
+          className={`${
+            hideMetaOnMobile ? 'hidden sm:flex' : 'flex'
+          } flex-col items-start leading-tight shrink-0`}
+        >
           {showRegionBadge && (
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${

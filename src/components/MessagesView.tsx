@@ -13,7 +13,8 @@ import {
   Phone,
   Video,
   MoreVertical,
-  ShieldCheck
+  ShieldCheck,
+  ArrowLeft
 } from 'lucide-react';
 import { Conversation, ChatMessage } from '../types';
 
@@ -36,6 +37,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 }) => {
   const [inputText, setInputText] = useState('');
   const [isPlayingAudio, setIsPlayingAudio] = useState<string | null>(null);
+  const [mobileShowChat, setMobileShowChat] = useState(false);
 
   const activeConversation = 
     conversations.find((c) => c.id === activeConversationId) || conversations[0];
@@ -53,12 +55,12 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-      <div className="overflow-hidden rounded-3xl border border-pink-100 bg-white shadow-sm grid grid-cols-1 md:grid-cols-12 h-[calc(100vh-140px)] min-h-[550px]">
+    <div className="mx-auto w-full max-w-[1600px] px-2 py-2 sm:px-6 sm:py-4 lg:px-8 flex-1 flex flex-col">
+      <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-pink-100 bg-white shadow-sm grid grid-cols-1 md:grid-cols-12 h-[calc(100dvh-9rem)] lg:h-[calc(100dvh-6rem)] min-h-[460px]">
         
         {/* Left: Conversations List (4 cols) */}
-        <div className="md:col-span-4 border-r border-stone-100 flex flex-col h-full bg-stone-50/50">
-          <div className="p-4 border-b border-stone-100 bg-white flex items-center justify-between">
+        <div className={`${mobileShowChat ? 'hidden md:flex' : 'flex'} md:col-span-4 border-r border-stone-100 flex-col h-full min-h-0 bg-stone-50/50`}>
+          <div className="p-4 border-b border-stone-100 bg-white flex items-center justify-between shrink-0">
             <h2 className="font-display text-base font-bold text-stone-900">
               Mensagens Diretas
             </h2>
@@ -71,7 +73,10 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
             {conversations.map((conv) => (
               <div
                 key={conv.id}
-                onClick={() => onSelectConversation(conv.id)}
+                onClick={() => {
+                  onSelectConversation(conv.id);
+                  setMobileShowChat(true);
+                }}
                 className={`p-3.5 flex items-center gap-3 cursor-pointer transition-colors ${
                   conv.id === activeConversation?.id
                     ? 'bg-pink-50/80 border-r-2 border-pink-600'
@@ -122,15 +127,23 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 
         {/* Right: Active Chat Window (8 cols) */}
         {activeConversation ? (
-          <div className="md:col-span-8 flex flex-col h-full bg-white">
+          <div className={`${mobileShowChat ? 'flex' : 'hidden md:flex'} md:col-span-8 flex-col h-full min-h-0 bg-white`}>
             
             {/* Chat Top Bar */}
-            <div className="p-4 border-b border-stone-100 flex items-center justify-between bg-white z-10">
-              <div className="flex items-center gap-3">
+            <div className="p-3 sm:p-4 border-b border-stone-100 flex items-center justify-between bg-white z-10 shrink-0">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setMobileShowChat(false)}
+                  className="md:hidden flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors shrink-0"
+                  aria-label="Voltar às conversas"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
                 <img
                   src={activeConversation.participantAvatar}
                   alt={activeConversation.participantName}
-                  className="h-10 w-10 rounded-full object-cover ring-2 ring-pink-500/20"
+                  className="h-10 w-10 rounded-full object-cover ring-2 ring-pink-500/20 shrink-0"
                 />
                 <div>
                   <div className="flex items-center gap-1.5">
@@ -282,7 +295,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 
           </div>
         ) : (
-          <div className="md:col-span-8 flex items-center justify-center p-8 text-center text-stone-400">
+          <div className={`${mobileShowChat ? 'flex' : 'hidden md:flex'} md:col-span-8 items-center justify-center p-8 text-center text-stone-400`}>
             Seleciona uma conversa para começar
           </div>
         )}

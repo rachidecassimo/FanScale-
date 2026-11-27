@@ -80,7 +80,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-8">
+    <div className="mx-auto w-full max-w-[1600px] px-3 py-4 sm:px-6 sm:py-6 lg:px-8 space-y-6 sm:space-y-8">
       
       {/* Search Header Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-pink-600 via-rose-500 to-pink-500 p-6 sm:p-10 text-white shadow-xl shadow-pink-500/20">
@@ -308,7 +308,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredCreators.map((creator) => {
             const ratingAvg = creator.ratingAverage || 4.9;
             const ratingCount = creator.ratingCount || 140;

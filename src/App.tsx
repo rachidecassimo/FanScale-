@@ -776,7 +776,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 font-sans flex flex-col antialiased selection:bg-pink-500 selection:text-white">
+    <div className="min-h-[100dvh] w-full overflow-x-hidden bg-stone-50 text-stone-900 font-sans flex flex-col antialiased selection:bg-pink-500 selection:text-white">
       
       {/* Toast Feedback Notification */}
       {toastMessage && (
@@ -826,7 +826,7 @@ export default function App() {
       />
 
       {/* Main App Content Viewport */}
-      <main className="flex-1 pb-20 lg:pb-10">
+      <main className="flex-1 w-full flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-8">
         
         {/* If Landing Page mode is active */}
         {isLandingPage ? (

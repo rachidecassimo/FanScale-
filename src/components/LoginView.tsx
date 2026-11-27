@@ -239,7 +239,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
   };
 
   return (
-    <div className={`relative w-full ${isModal ? 'max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl bg-white border border-pink-100' : 'min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-gradient-to-b from-pink-50/40 via-white to-stone-50'}`}>
+    <div className={`relative w-full ${isModal ? 'max-w-5xl mx-auto max-h-[92dvh] overflow-y-auto rounded-3xl shadow-2xl bg-white border border-pink-100' : 'flex-1 min-h-[calc(100dvh-4rem)] flex items-stretch bg-white'}`}>
       
       {/* Close button if Modal */}
       {isModal && onClose && (
@@ -252,7 +252,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         </button>
       )}
 
-      <div className="grid w-full grid-cols-1 lg:grid-cols-12 overflow-hidden">
+      <div className={`grid w-full grid-cols-1 lg:grid-cols-12 overflow-hidden ${!isModal ? 'min-h-[calc(100dvh-4rem)]' : ''}`}>
         
         {/* Left Side: Brand Value & Mozambique Proof Showcase (Desktop) */}
         <div className="relative hidden lg:flex lg:col-span-5 flex-col justify-between bg-gradient-to-br from-stone-950 via-stone-900 to-pink-950 p-8 text-white">
@@ -339,13 +339,15 @@ export const LoginView: React.FC<LoginViewProps> = ({
         <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white">
           
           <div>
-            {/* Header Mobile Brand (only when not desktop) */}
-            <div className="flex items-center justify-between lg:hidden mb-6">
-              <BrandLogo size="sm" />
-              <span className="rounded-full bg-pink-50 px-2.5 py-1 text-[11px] font-bold text-pink-700 border border-pink-200">
-                Moçambique 🇲🇿
-              </span>
-            </div>
+            {/* Header Mobile Brand (only inside modal when Header is covered) */}
+            {isModal && (
+              <div className="flex items-center justify-between lg:hidden mb-6">
+                <BrandLogo size="sm" />
+                <span className="rounded-full bg-pink-50 px-2.5 py-1 text-[11px] font-bold text-pink-700 border border-pink-200">
+                  Moçambique 🇲🇿
+                </span>
+              </div>
+            )}
 
             {/* OTP Flow View */}
             {authMode === 'otp' ? (

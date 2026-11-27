@@ -71,11 +71,11 @@ export const Feed: React.FC<FeedProps> = ({
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <div className="mx-auto w-full max-w-[1600px] px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 xl:gap-8">
         
         {/* Main Feed Column (8 cols on desktop) */}
-        <div className="lg:col-span-8 space-y-6">
+        <div className="lg:col-span-8 space-y-5 sm:space-y-6">
           
           {/* Stories Bar */}
           <StoriesReel
@@ -154,7 +154,7 @@ export const Feed: React.FC<FeedProps> = ({
         </div>
 
         {/* Right Sidebar (4 cols on desktop) */}
-        <div className="hidden lg:block lg:col-span-4 space-y-6">
+        <div className="hidden lg:block lg:col-span-4 space-y-6 lg:sticky lg:top-20 lg:self-start">
           
           {/* User Account Info Bar (if logged in) */}
           {currentUser && (

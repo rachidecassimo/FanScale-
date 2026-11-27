@@ -15,7 +15,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   unreadMessagesCount,
 }) => {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-pink-100 bg-white/95 backdrop-blur-md px-2 lg:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 flex h-[calc(4rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] items-center justify-around border-t border-pink-100 bg-white/95 backdrop-blur-md px-2 lg:hidden">
       
       {/* Início */}
       <button
